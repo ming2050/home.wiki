@@ -1,4 +1,6 @@
-```
+## build image of docker (with geoip2)
+
+```dockerfile
 FROM alpine:3.22
 
 RUN apk update \
@@ -8,7 +10,8 @@ RUN apk update \
 ENTRYPOINT ["nginx", "-g", "daemon off;"]
 ```
 
-```
+## configuration of nginx 
+```nginx
 user  nginx;
 worker_processes  auto;
 
@@ -33,11 +36,12 @@ http {
     access_log  /var/log/nginx/access.log  main;
     server_tokens   off;
     sendfile        on;
-    #tcp_nopush     on;
+    # tcp_nopush     on;
 
     keepalive_timeout  65;
 
     gzip  on;
+
     geoip2 /etc/nginx/GeoLite2-Country.mmdb {
         $geoip2_data_country_code country iso_code;
     }
