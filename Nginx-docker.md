@@ -1,5 +1,4 @@
 ## build image of docker (with geoip2)
-
 ```dockerfile
 FROM alpine:3.22
 
@@ -49,19 +48,31 @@ http {
         default no;
         CN yes;
     }
-    #if ($allowed_contry = no) {
-    #    return 404;
-    #}
     include ./vhosts/*.conf;
 }
 ```
 
-```
-if ($host != 'xxxx') {
+## deny  attack
+```nginx
+server {
+    listen 443 default_server;
+    server_name _;
+    ssl_reject_handshake on;
+    return 444;
+}
+server {
+    listen 80 default_server;
+    server_name _;
+    return 404;
+}
+
+server {
+    if ($host != 'xxxx') {
         return 404;
     }
-if ($allowed_contry = no) {
+    if ($allowed_contry = no) {
         return 404;
     }
 
+}
 ```
