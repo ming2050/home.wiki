@@ -76,3 +76,10 @@ server {
 
 }
 ```
+
+## some commands
+```shell
+
+docker exec nginx sh -c 'nginx -t'
+docker exec nginx sh -c 'nginx -s reload'
+```
